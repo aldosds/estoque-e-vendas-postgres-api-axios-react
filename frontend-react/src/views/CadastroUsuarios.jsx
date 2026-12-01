@@ -124,6 +124,32 @@ const CadastroUsuarios = () => {
     }
   }
 
+  async function lidarComExclusao(usuario) {
+    const confirmou = window.confirm(
+      `Tem certeza que deseja excluir o usuário "${usuario.nome}" (${usuario.email})?`,
+    );
+    if (!confirmou) return;
+
+    setMensagemSucesso("");
+    setMensagemErro("");
+
+    try {
+      const { data } = await api.delete(`/usuarios/${usuario.id}`);
+      setMensagemSucesso(data.mensagem || "Usuário excluído com sucesso!");
+
+      if (usuarioEditandoId === usuario.id) {
+        limparCampos();
+      }
+
+      await carregarUsuarios(); // Atualiza a lista de usuários após exclusão
+    } catch (error) {
+      console.error(error);
+      setMensagemErro(
+        error.response?.data?.error || "Falha ao excluir usuário.",
+      );
+    }
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans">
       <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-2xl mx-auto">
