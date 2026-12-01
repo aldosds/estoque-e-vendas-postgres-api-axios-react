@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import api from "../services/api";
 
 const CadastroUsuarios = () => {
@@ -7,6 +7,13 @@ const CadastroUsuarios = () => {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [nivelAcessoId, setNivelAcessoId] = useState("2"); // Inicia o select como Operador (ID 2)
+  // Estados do formulário
+  const [usuarioEditandoId, setUsuarioEditandoId] = useState(null);
+
+  // Estados da lista e pesquisa
+  const [usuarios, setUsuarios] = useState([]);
+  const [busca, setBusca] = useState("");
+  const [carregandoLista, setCarregandoLista] = useState(true);
 
   // Estados de feedback visual
   const [mensagemSucesso, setMensagemSucesso] = useState("");
