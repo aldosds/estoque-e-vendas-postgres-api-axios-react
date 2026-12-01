@@ -23,3 +23,98 @@ export const listarUsuarios = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+
+export const registrarUsuario = async (req, res) => {
+  const { nome, email, senha, nivel_acesso_id } = req.body;
+
+  try {
+    const salt = await bcrypt.genSalt(10);
+    const senhaCriptografada = await bcrypt.hash(senha, salt);
+
+    const sql = `
+      INSERT INTO usuarios (nome, email, senha, nivel_acesso_id) 
+      VALUES ($1, $2, $3, $4) 
+      RETURNING id, nome, email
+    `;
+
+    await db.query(sql, [nome, email, senhaCriptografada, nivel_acesso_id]);
+    res
+      .status(201)
+      .json({ mensagem: "Novo usuário registrado com sucesso no DB!" });
+  } catch (error) {
+    // Código '23505' é o erro padrão do PostgreSQL para violação de chave UNIQUE (e-mail duplicado)
+    if (error.code === "23505") {
+      return res.status(400).json({ error: "E-mail já cadastrado!" });
+    }
+    res
+      .status(500)
+      .json({ error: "Erro ao registrar usuário!", message: error.message });
+  }
+};
+
+// 📝 EDITAR USUÁRIO (Senha é opcional na edição)
+export const editarUsuario = async (req, res) => {
+  if (req.usuarioLogado.nivel !== "admin") {
+    return res
+      .status(403)
+      .json({ error: "Apenas administradores podem editar usuários!" });
+  }
+
+  const { id } = req.params;
+  const { nome, email, senha, nivel_acesso_id } = req.body;
+
+  try {
+    let sql;
+    let params;
+
+    if (senha && senha.trim().length > 0) {
+      if (senha.length < 6) {
+        return res
+          .status(400)
+          .json({ error: "A nova senha deve ter no mínimo 6 caracteres!" });
+      }
+      const salt = await bcrypt.genSalt(10);
+      const senhaCriptografada = await bcrypt.hash(senha, salt);
+      sql = `
+        UPDATE usuarios
+        SET nome = $1, email = $2, senha = $3, nivel_acesso_id = $4
+        WHERE id = $5
+        RETURNING id, nome, email, nivel_acesso_id
+      `;
+      params = [
+        nome.trim(),
+        email.trim().toLowerCase(),
+        senhaCriptografada,
+        parseInt(nivel_acesso_id),
+        id,
+      ];
+    } else {
+      sql = `
+        UPDATE usuarios
+        SET nome = $1, email = $2, nivel_acesso_id = $3
+        WHERE id = $4
+        RETURNING id, nome, email, nivel_acesso_id
+      `;
+      params = [
+        nome.trim(),
+        email.trim().toLowerCase(),
+        parseInt(nivel_acesso_id),
+        id,
+      ];
+    }
+
+    const { rows } = await db.query(sql, params);
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "Usuário não encontrado!" });
+    }
+
+    res.json({ mensagem: "Usuário atualizado com sucesso!", usuario: rows[0] });
+  } catch (error) {
+    if (error.code === "23505") {
+      return res
+        .status(400)
+        .json({ error: "Este e-mail já está em uso por outro usuário!" });
+    }
+    res.status(500).json({ error: error.message });
+  }
+};
