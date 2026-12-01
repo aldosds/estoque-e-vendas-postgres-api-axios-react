@@ -20,6 +20,8 @@ const CadastroUsuarios = () => {
   const [mensagemErro, setMensagemErro] = useState("");
   const [carregando, setCarregando] = useState(false);
 
+  const topoFormularioRef = useRef(null);
+
   async function lidarComCadastro(e) {
     e.preventDefault();
     setMensagemSucesso("");
