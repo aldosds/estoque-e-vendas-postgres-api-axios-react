@@ -22,6 +22,25 @@ const CadastroUsuarios = () => {
 
   const topoFormularioRef = useRef(null);
 
+  const carregarUsuarios = useCallback(async () => {
+    setCarregandoLista(true);
+    try {
+      const { data } = await api.get("/usuarios");
+      setUsuarios(data);
+    } catch (error) {
+      console.error(error);
+      setMensagemErro(
+        error.response?.data?.error || "Falha ao carregar lista de usuários.",
+      );
+    } finally {
+      setCarregandoLista(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    carregarUsuarios();
+  }, [carregarUsuarios]);
+
   async function lidarComCadastro(e) {
     e.preventDefault();
     setMensagemSucesso("");
