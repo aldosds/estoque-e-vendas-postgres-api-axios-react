@@ -164,12 +164,23 @@ const CadastroUsuarios = () => {
   }, [usuarios, busca]);
 
   return (
-    <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans">
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-2xl mx-auto">
+    <div className="flex flex-col gap-6 max-w-5xl mx-auto">
+      {/* Formulário de Cadastro / Edição */}
+      <div
+        ref={topoFormularioRef}
+        className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 scroll-mt-6"
+      >
         <div className="mb-6">
           <h2 className="text-2xl font-bold text-slate-800">
-            👥 Registro de Novos Funcionários
+            {usuarioEditandoId
+              ? `📝 Editar Usuário ID #${usuarioEditandoId}`
+              : "👥 Cadastro e Gerenciamento de Usuários"}
           </h2>
+          <p className="text-sm text-slate-500 mt-1">
+            {usuarioEditandoId
+              ? "Altere os dados abaixo. Deixe a senha em branco para manter a senha atual."
+              : "Cadastre novas credenciais vinculadas à tabela lookup de níveis de acesso."}
+          </p>
         </div>
 
         {/* Alertas de Feedback usando Tailwind */}
@@ -185,7 +196,7 @@ const CadastroUsuarios = () => {
           </div>
         )}
 
-        <form onSubmit={lidarComCadastro} className="flex flex-col gap-5">
+        <form onSubmit={lidarComSubmit} className="flex flex-col gap-5">
           {/* Campo: Nome */}
           <div className="flex flex-col gap-1">
             <label
