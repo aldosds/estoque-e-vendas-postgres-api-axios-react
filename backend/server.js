@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import authRoutes from "./src/routes/authRoutes.js";
 import produtoRoutes from "./src/routes/produtoRoutes.js";
 import vendaRoutes from "./src/routes/vendaRoutes.js";
+import usuarioRoutes from "./src/routes/usuarioRoutes.js";
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ app.use(express.json()); // Permite que o Node entenda dados enviados no formato
 app.use("/api/auth", authRoutes);
 app.use("/api/produtos", produtoRoutes);
 app.use("/api/vendas", vendaRoutes);
+app.use("/api/usuarios", usuarioRoutes);
 
 // Inicializa o servidor na porta 3000
 // Tenta rodar na porta definida no .env, caso não exista, assume a porta 3000
