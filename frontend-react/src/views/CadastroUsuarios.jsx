@@ -19,7 +19,7 @@ const CadastroUsuarios = () => {
   // Estados de feedback visual
   const [mensagemSucesso, setMensagemSucesso] = useState("");
   const [mensagemErro, setMensagemErro] = useState("");
-  const [carregando, setCarregando] = useState(false);
+  const [enviando, setEnviando] = useState(false);
 
   const topoFormularioRef = useRef(null);
 
@@ -66,39 +66,61 @@ const CadastroUsuarios = () => {
     });
   }
 
-  async function lidarComCadastro(e) {
+  async function lidarComSubmit(e) {
     e.preventDefault();
     setMensagemSucesso("");
     setMensagemErro("");
-    setCarregando(true);
+    setEnviando(true);
+
+    // No cadastro novo, senha é obrigatória e >= 6 chars
+    if (!usuarioEditandoId && senha.length < 6) {
+      setMensagemErro("A senha inicial deve conter no mínimo 6 caracteres!");
+      setEnviando(false);
+      return;
+    }
 
     // Validação local simples preventiva de tamanho de senha
-    if (senha.length < 6) {
-      setMensagemErro(
-        "A senha de acesso inicial deve conter no mínimo 6 caracteres!",
-      );
-      setCarregando(false);
+    if (usuarioEditandoId && senha.length > 0 && senha.length < 6) {
+      setMensagemErro("A nova senha deve conter no mínimo 6 caracteres!");
+      setEnviando(false);
       return;
     }
 
     try {
-      // Dispara o POST direcionado para a rota protegida do back-end Node.js
-      const resposta = await api.post("/auth/registrar", {
-        nome: nome.trim(),
-        email: email.trim(),
-        senha,
-        nivel_acesso_id: parseInt(nivelAcessoId), // Converte a string do select para o ID numérico exigido pela FK
-      });
+      if (usuarioEditandoId) {
+        const payload = {
+          nome: nome.trim(),
+          email: email.trim(),
+          nivel_acesso_id: parseInt(nivelAcessoId, 10), // Converte a string do select para o ID numérico exigido pela FK
+        };
+        if (senha.trim().length > 0) {
+          payload.senha = senha; // Inclui a senha apenas se o usuário digitou uma nova
+        }
 
-      setMensagemSucesso(resposta.data.mensagem);
+        const [data] = await api.put(`/usuarios/${usuarioEditandoId}`, payload);
+        setMensagemSucesso(data.mensagem || "Usuário atualizado com sucesso!");
+      } else {
+        const { data } = await api.post("/usuarios/registrar", {
+          nome: nome.trim(),
+          email: email.trim(),
+          senha,
+          nivel_acesso_id: parseInt(nivelAcessoId, 10), // Converte a string do select para o ID numérico exigido pela FK
+        });
+
+        setMensagemSucesso(
+          data.mensagem || "Novo usuário registrado com sucesso!",
+        );
+      }
+
       limparCampos();
+      await carregarUsuarios(); // Atualiza a lista de usuários após cadastro ou edição
     } catch (error) {
       console.error(error);
       setMensagemErro(
-        error.response?.data?.error || "Falha ao registrar novo usuário no DB.",
+        error.response?.data?.error || "Erro ao salvar dados do usuário.",
       );
     } finally {
-      setCarregando(false);
+      setEnviando(false);
     }
   }
 
