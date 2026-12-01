@@ -50,6 +50,22 @@ const CadastroUsuarios = () => {
     setUsuarioEditandoId(null);
   }
 
+  function iniciarEdicao(usuario) {
+    setMensagemSucesso("");
+    setMensagemErro("");
+    setNome(usuario.nome);
+    setEmail(usuario.email);
+    setSenha(""); // Em branco = mantém a senha atual no back-end
+    setNivelAcessoId(usuario.nivel_acesso_id.toString());
+    setUsuarioEditandoId(usuario.id);
+
+    // Rola a tela para o topo do formulário
+    topoFormularioRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
   async function lidarComCadastro(e) {
     e.preventDefault();
     setMensagemSucesso("");
