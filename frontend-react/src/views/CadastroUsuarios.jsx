@@ -7,6 +7,7 @@ const CadastroUsuarios = () => {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [nivelAcessoId, setNivelAcessoId] = useState("2"); // Inicia o select como Operador (ID 2)
+
   // Estados do formulário
   const [usuarioEditandoId, setUsuarioEditandoId] = useState(null);
 
@@ -40,6 +41,14 @@ const CadastroUsuarios = () => {
   useEffect(() => {
     carregarUsuarios();
   }, [carregarUsuarios]);
+
+  function limparCampos() {
+    setNome("");
+    setEmail("");
+    setSenha("");
+    setNivelAcessoId("2");
+    setUsuarioEditandoId(null);
+  }
 
   async function lidarComCadastro(e) {
     e.preventDefault();
@@ -75,13 +84,6 @@ const CadastroUsuarios = () => {
     } finally {
       setCarregando(false);
     }
-  }
-
-  function limparCampos() {
-    setNome("");
-    setEmail("");
-    setSenha("");
-    setNivelAcessoId("2");
   }
 
   return (
