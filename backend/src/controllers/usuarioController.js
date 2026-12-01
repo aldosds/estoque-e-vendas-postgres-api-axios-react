@@ -1,3 +1,4 @@
+import e from "express";
 import db from "../confi/database.js";
 import bcrypt from "bcryptjs";
 
@@ -116,5 +117,34 @@ export const editarUsuario = async (req, res) => {
         .json({ error: "Este e-mail já está em uso por outro usuário!" });
     }
     res.status(500).json({ error: error.message });
+  }
+};
+
+// 🗑️ EXCLUIR USUÁRIO (Impede auto-exclusão do admin logado)
+export const excluirUsuario = async (req, res) => {
+  if (req.usuarioLogado.nivel !== "admin") {
+    return res
+      .status(403)
+      .json({ error: "Apenas administradores podem excluir usuários!" });
+  }
+
+  const { id } = req.params;
+
+  if (Number(id) === Number(req.usuarioLogado.id)) {
+    return res
+      .status(400)
+      .json({ error: "Você não pode excluir o seu próprio usuário ativo!" });
+  }
+
+  try {
+    const { rowCount } = await db.query("DELETE FROM usuarios WHERE id = $1", [
+      id,
+    ]);
+    if (rowCount === 0) {
+      return res.status(404).json({ error: "Usuário não encontrado!" });
+    }
+    res.json({ mensagem: "Usuário removido com sucesso!" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 };
