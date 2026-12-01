@@ -150,6 +150,19 @@ const CadastroUsuarios = () => {
     }
   }
 
+  // Pesquisa em tempo real por nome, e-mail ou nível de acesso
+  const usuariosFiltrados = useMemo(() => {
+    const termo = busca.trim().toLowerCase();
+    if (!termo) return usuarios;
+
+    return usuarios.filter((u) => {
+      const nomeMatch = u.nome?.toLowerCase().includes(termo);
+      const emailMatch = u.email?.toLowerCase().includes(termo);
+      const nivelMatch = u.nivel_nome?.toLowerCase().includes(termo);
+      return nomeMatch || emailMatch || nivelMatch;
+    });
+  }, [usuarios, busca]);
+
   return (
     <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans">
       <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 max-w-2xl mx-auto">
