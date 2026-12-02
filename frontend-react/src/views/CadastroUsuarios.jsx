@@ -196,7 +196,10 @@ const CadastroUsuarios = () => {
           </div>
         )}
 
-        <form onSubmit={lidarComSubmit} className="flex flex-col gap-5">
+        <form
+          onSubmit={lidarComSubmit}
+          className="grid grid-cols-1 md:grid-cols-2 gap-5"
+        >
           {/* Campo: Nome */}
           <div className="flex flex-col gap-1">
             <label
@@ -241,13 +244,18 @@ const CadastroUsuarios = () => {
               htmlFor="senha-func"
               className="text-xs font-bold text-slate-500 uppercase"
             >
-              Senha Inicial de Acesso
+              {usuarioEditandoId ? "Nova Senha (Opcional)" : "Senha Inicial"}
             </label>
             <input
               type="password"
               id="senha-func"
-              required
-              placeholder="Mínimo 6 caracteres"
+              required={!usuarioEditandoId} // Obrigatório apenas no cadastro
+              disabled={usuarioEditandoId}
+              placeholder={
+                usuarioEditandoId
+                  ? "Deixe em branco para não alterar"
+                  : "Mínimo 6 caracteres"
+              }
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
               className="p-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700"
@@ -274,7 +282,7 @@ const CadastroUsuarios = () => {
           </div>
 
           {/* Botão Submeter */}
-          <div className="flex justify-end mt-2">
+          <div className="md:col-span-2 flex flex-wrap justify-end gap-3 mt-2">
             <button
               type="submit"
               disabled={enviando}
