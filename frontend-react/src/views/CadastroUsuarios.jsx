@@ -238,7 +238,6 @@ const CadastroUsuarios = () => {
               type="password"
               id="senha-func"
               required={!usuarioEditandoId} // Obrigatório apenas no cadastro
-              disabled={usuarioEditandoId}
               placeholder={
                 usuarioEditandoId
                   ? "Deixe em branco para não alterar"
@@ -275,7 +274,7 @@ const CadastroUsuarios = () => {
               type="button"
               onClick={limparCampos}
               disabled={enviando}
-              className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-5 py-3 rounded-lg border border-slate-300 transition disabled:opacity-50"
+              className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-5 py-3 rounded-lg border border-slate-300 transition disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
             >
               🧹 Limpar Campos
             </button>
@@ -283,7 +282,7 @@ const CadastroUsuarios = () => {
             <button
               type="submit"
               disabled={enviando}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-sm transition disabled:bg-slate-300 disabled:cursor-not-allowed"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-sm transition disabled:bg-slate-300 disabled:cursor-not-allowed cursor-pointer"
             >
               {enviando
                 ? "Salvando..."
