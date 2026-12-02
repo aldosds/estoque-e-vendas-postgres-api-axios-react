@@ -57,7 +57,7 @@ const CadastroUsuarios = () => {
     setNome(usuario.nome);
     setEmail(usuario.email);
     setSenha(""); // Em branco = mantém a senha atual no back-end
-    setNivelAcessoId(usuario.nivel_acesso_id.toString());
+    setNivelAcessoId(String(usuario.nivel_acesso_id));
     setUsuarioEditandoId(usuario.id);
 
     // Rola a tela para o topo do formulário
