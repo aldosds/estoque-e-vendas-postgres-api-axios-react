@@ -284,6 +284,15 @@ const CadastroUsuarios = () => {
           {/* Botão Submeter */}
           <div className="md:col-span-2 flex flex-wrap justify-end gap-3 mt-2">
             <button
+              type="button"
+              onClick={limparCampos}
+              disabled={enviando}
+              className="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-5 py-3 rounded-lg border border-slate-300 transition disabled:opacity-50"
+            >
+              🧹 Limpar Campos
+            </button>
+
+            <button
               type="submit"
               disabled={enviando}
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-sm transition disabled:bg-slate-300 disabled:cursor-not-allowed"
