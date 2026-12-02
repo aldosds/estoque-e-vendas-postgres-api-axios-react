@@ -296,7 +296,12 @@ const CadastroUsuarios = () => {
       </div>
 
       {/* Tabela de Usuários */}
-      <TabelaUsuarios usuarios={usuarios} />
+      <TabelaUsuarios
+        usuarios={usuarios}
+        carregandoLista={carregandoLista}
+        iniciarEdicao={iniciarEdicao}
+        lidarComExclusao={lidarComExclusao}
+      />
     </div>
   );
 };
