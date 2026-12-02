@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import api from "../services/api";
+import TabelaUsuarios from "../components/TabelaUsuarios";
 
 const CadastroUsuarios = () => {
   // Estados para gerenciar as entradas do novo funcionário
@@ -306,6 +307,9 @@ const CadastroUsuarios = () => {
           </div>
         </form>
       </div>
+
+      {/* Tabela de Usuários */}
+      <TabelaUsuarios />
     </div>
   );
 };
