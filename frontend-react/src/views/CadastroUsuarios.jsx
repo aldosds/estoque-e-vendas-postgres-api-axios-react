@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import api from "../services/api";
 import TabelaUsuarios from "../components/TabelaUsuarios";
 
