@@ -14,7 +14,7 @@ const CadastroUsuarios = () => {
 
   // Estados da lista e pesquisa
   const [usuarios, setUsuarios] = useState([]);
-  const [busca, setBusca] = useState("");
+
   const [carregandoLista, setCarregandoLista] = useState(true);
 
   // Estados de feedback visual
@@ -150,19 +150,6 @@ const CadastroUsuarios = () => {
       );
     }
   }
-
-  // Pesquisa em tempo real por nome, e-mail ou nível de acesso
-  const usuariosFiltrados = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
-    if (!termo) return usuarios;
-
-    return usuarios.filter((u) => {
-      const nomeMatch = u.nome?.toLowerCase().includes(termo);
-      const emailMatch = u.email?.toLowerCase().includes(termo);
-      const nivelMatch = u.nivel_nome?.toLowerCase().includes(termo);
-      return nomeMatch || emailMatch || nivelMatch;
-    });
-  }, [usuarios, busca]);
 
   return (
     <div className="flex flex-col gap-6 max-w-5xl mx-auto">
@@ -309,7 +296,7 @@ const CadastroUsuarios = () => {
       </div>
 
       {/* Tabela de Usuários */}
-      <TabelaUsuarios />
+      <TabelaUsuarios usuarios={usuarios} />
     </div>
   );
 };
