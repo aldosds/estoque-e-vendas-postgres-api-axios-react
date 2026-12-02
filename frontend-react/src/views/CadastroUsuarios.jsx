@@ -277,10 +277,10 @@ const CadastroUsuarios = () => {
           <div className="flex justify-end mt-2">
             <button
               type="submit"
-              disabled={carregando}
+              disabled={enviando}
               className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-sm transition disabled:bg-slate-300 disabled:cursor-not-allowed"
             >
-              {carregando
+              {enviando
                 ? "Registrando no Banco de Dados..."
                 : "Cadastrar Funcionário"}
             </button>
