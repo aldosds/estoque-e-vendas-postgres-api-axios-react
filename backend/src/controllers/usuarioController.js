@@ -1,4 +1,3 @@
-import e from "express";
 import db from "../confi/database.js";
 import bcrypt from "bcryptjs";
 
