@@ -1,4 +1,4 @@
-import db from "../confi/database.js";
+import db from "../config/database.js";
 import bcrypt from "bcryptjs";
 
 // 🔍 LISTAR USUÁRIOS (Sem expor a coluna 'senha'!)
@@ -40,7 +40,7 @@ export const registrarUsuario = async (req, res) => {
     await db.query(sql, [nome, email, senhaCriptografada, nivel_acesso_id]);
     res
       .status(201)
-      .json({ mensagem: "Novo usuário registrado com sucesso no DB!" });
+      .json({ mensagem: "Novo usuário registrado com sucesso no PostgreSQL!" });
   } catch (error) {
     // Código '23505' é o erro padrão do PostgreSQL para violação de chave UNIQUE (e-mail duplicado)
     if (error.code === "23505") {
@@ -83,7 +83,7 @@ export const editarUsuario = async (req, res) => {
       `;
       params = [
         nome.trim(),
-        email.trim().toLowerCase(),
+        email.trim(),
         senhaCriptografada,
         parseInt(nivel_acesso_id),
         id,
@@ -95,12 +95,7 @@ export const editarUsuario = async (req, res) => {
         WHERE id = $4
         RETURNING id, nome, email, nivel_acesso_id
       `;
-      params = [
-        nome.trim(),
-        email.trim().toLowerCase(),
-        parseInt(nivel_acesso_id),
-        id,
-      ];
+      params = [nome.trim(), email.trim(), parseInt(nivel_acesso_id), id];
     }
 
     const { rows } = await db.query(sql, params);
