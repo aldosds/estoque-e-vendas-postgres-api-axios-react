@@ -94,14 +94,14 @@ const TabelaUsuarios = ({
                     <button
                       type="button"
                       onClick={() => iniciarEdicao(usuario)}
-                      className="px-3 py-1.5 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white rounded-lg transition"
+                      className="px-3 py-1.5 text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white rounded-lg transition cursor-pointer"
                     >
                       Editar
                     </button>
                     <button
                       type="button"
                       onClick={() => lidarComExclusao(usuario)}
-                      className="px-3 py-1.5 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-lg transition"
+                      className="px-3 py-1.5 text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white rounded-lg transition cursor-pointer"
                     >
                       Excluir
                     </button>
