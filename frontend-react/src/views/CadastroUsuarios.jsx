@@ -12,9 +12,7 @@ const CadastroUsuarios = () => {
   // Estados do formulário
   const [usuarioEditandoId, setUsuarioEditandoId] = useState(null);
 
-  // Estados da lista e pesquisa
   const [usuarios, setUsuarios] = useState([]);
-
   const [carregandoLista, setCarregandoLista] = useState(true);
 
   // Estados de feedback visual
