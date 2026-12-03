@@ -6,11 +6,20 @@ Aplicação web Full-Stack e responsiva para controle de inventário, registro d
 
 ---
 
+## ✨ Funcionalidades Principais
+
+- **Controle de Acesso Baseado em Cargos (RBAC):** Separação rigorosa de permissões entre _Administrador_ e _Operador_ tanto na interface quanto nas rotas da API.
+- **Gestão de Estoque (CRUD):** Cadastro, edição com rolagem suave (`useRef`), exclusão, busca instantânea e gráfico comparativo de estoque vs. preço.
+- **Registro e Auditoria de Vendas:** Baixa automática de estoque com transações atômicas (`BEGIN`/`COMMIT`/`ROLLBACK`), estorno de vendas, fuso horário ajustado (`America/Sao_Paulo`) e gráfico de proporção de faturamento.
+- **Gerenciamento de Usuários (CRUD Completo):** Cadastro, listagem em tabela, pesquisa em tempo real (nome, e-mail ou nível), edição (com alteração opcional de senha) e exclusão com proteção contra auto-exclusão do administrador logado.
+
+---
+
 ## 🛠️ Tecnologias e Serviços Utilizados
 
 ### 🌐 Front-end (Interface Web)
 
-- **React + Vite**: Arquitetura baseada em componentes funcionais, hooks avançados (`useState`, `useEffect`, `useRef`, `useMemo`, `useContext`) e renderização SPA de alta performance.
+- **React + Vite**: Arquitetura baseada em componentes funcionais, hooks avançados (`useState`, `useEffect`, `useRef`, `useMemo`, `useCallback`, `useContext`) e renderização SPA de alta performance.
 - **React Router Dom v6**: Gerenciamento de rotas protegidas (`ProtectedRoute`) e navegação fluida sem recarregamento de página.
 - **Tailwind CSS**: Estilização utilitária responsiva com abordagem _Mobile-First_.
 - **Axios**: Instância centralizada com _Interceptors_ para envio automático de tokens JWT e tratamento global de sessão expirada.
@@ -19,7 +28,7 @@ Aplicação web Full-Stack e responsiva para controle de inventário, registro d
 ### 🖥️ Back-end (API RESTful)
 
 - **Node.js & Express**: Servidor modularizado seguindo o padrão arquitetural **MVC** (Model-View-Controller) com ES Modules (`import/export`).
-- **Node-Postgres (`pg`)**: Pool de conexões assíncronas com queries parametrizadas e cláusulas `RETURNING`.
+- **Node-Postgres (`pg`)**: Pool de conexões assíncronas com queries parametrizadas (`$1`, `$2`) e cláusulas `RETURNING`.
 - **JSON Web Tokens (JWT) & BcryptJS**: Autenticação baseada em tokens temporários e encriptação de senhas com _salt_.
 - **Dotenv**: Gerenciamento seguro de variáveis de ambiente.
 
@@ -46,7 +55,7 @@ Aplicação web Full-Stack e responsiva para controle de inventário, registro d
 
 ![Histórico de Vendas](/frontend-react/src/assets/img/vendas.png)
 
-### 4. Cadastro de Novos Usuários (Controle de Acesso)
+### 4. Gerenciamento de Usuários (Cadastro, Pesquisa, Edição e Listagem)
 
 ![Cadastro de Usuários](/frontend-react/src/assets/img/cadastro.png)
 
