@@ -98,7 +98,10 @@ const CadastroUsuarios = () => {
           payload.senha = senha; // Inclui a senha apenas se o usuário digitou uma nova
         }
 
-        const [data] = await api.put(`/usuarios/${usuarioEditandoId}`, payload);
+        const { data } = await api.put(
+          `/usuarios/${usuarioEditandoId}`,
+          payload,
+        );
         setMensagemSucesso(data.mensagem || "Usuário atualizado com sucesso!");
       } else {
         const { data } = await api.post("/usuarios/registrar", {
